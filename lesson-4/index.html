@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4 · Make an investment recommendation</title>
+<meta name="description" content="A B2 Business English lesson on comparing investment opportunities and explaining a recommendation.">
+<style>
+  :root { --ink:#192b49; --muted:#4b5c77; --paper:#edf1f8; --card:#fcfdff; --line:#cbd5e6; --navy:#20395f; --soft:#ebf1fa; --amber:#f6e2bf; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; color:var(--ink); background:var(--paper); font:1rem/1.53 system-ui,sans-serif; }
+  button { font:inherit; }
+  a { color:inherit; text-underline-offset:.2em; }
+  :focus-visible { outline:3px solid #aa5a04; outline-offset:3px; }
+  header { color:#fff; background:#142843; }
+  .masthead, main { max-width:76rem; margin:auto; padding-inline:clamp(.85rem,3.8vw,2.7rem); }
+  .masthead { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.6rem 1.3rem; padding-block:.95rem; }
+  .brand { display:flex; flex-wrap:wrap; align-items:baseline; gap:.4rem .8rem; }
+  .brand span { color:#ffdc9b; font-size:.88rem; }
+  .header-links { display:flex; flex-wrap:wrap; gap:.5rem 1rem; font-size:.9rem; }
+  main { padding-block:clamp(1rem,3vw,2.35rem) 2rem; }
+  .layout { display:grid; grid-template-columns:12rem minmax(0,1fr); gap:clamp(.85rem,3vw,2rem); }
+  .stage-label { color:var(--muted); font-size:.85rem; margin:.2rem 0 .6rem; font-weight:700; }
+  nav ol { list-style:none; padding:0; margin:0; display:grid; gap:.28rem; }
+  button { cursor:pointer; padding:.48rem .7rem; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:.55rem; min-height:2.55rem; font-weight:650; }
+  button:hover:not(:disabled) { background:var(--soft); }
+  button:disabled { opacity:.55; cursor:default; }
+  button[aria-pressed="true"],button.primary { background:var(--navy); color:#fff; border-color:var(--navy); }
+  button[aria-pressed="true"]:hover,button.primary:hover:not(:disabled){background:#152c4d;}
+  nav button { width:100%; text-align:left; background:transparent; border-color:transparent; font-size:.92rem; }
+  nav button[aria-current="step"] { background:var(--soft); border-color:var(--line); }
+  nav button b { display:inline-block; min-width:1.55rem; }
+  .card { border:1px solid var(--line); border-radius:1rem; background:var(--card); overflow:hidden; }
+  .content { padding:clamp(1rem,3.3vw,2.45rem); }
+  .eyebrow { margin:0 0 .45rem; color:#754700; font-size:.85rem; font-weight:750; }
+  h1 { font:400 clamp(2.1rem,5vw,3.55rem)/1.07 Georgia,serif; letter-spacing:-.03em; margin:0 0 .65rem; }
+  h2 { margin:.3rem 0 .5rem; font-size:clamp(1.05rem,2.5vw,1.3rem); color:var(--navy); }
+  p { margin:.45rem 0 .75rem; }
+  p.lead { color:var(--muted); max-width:58ch; }
+  ol.prompts { padding-left:1.35rem; margin:.55rem 0 .85rem; }
+  ol.prompts li + li { margin-top:.4rem; }
+  .row { display:flex; gap:.42rem; flex-wrap:wrap; align-items:center; }
+  .exercise { background:#f3f6fc; border:1px solid var(--line); border-radius:.7rem; padding:clamp(.8rem,2.4vw,1.35rem); margin-top:.65rem; }
+  .exercise p:last-child { margin-bottom:.2rem; }
+  .question { padding:.55rem 0; border-top:1px solid var(--line); }
+  .question p { margin:.2rem 0 .5rem; }
+  .feedback { color:var(--navy); font-size:.9rem; min-height:1.1em; }
+  .feedback:empty { display:none; }
+  .word-bank { margin:.65rem 0; }
+  .word-bank span { background:var(--amber); border:1px solid #e6c997; padding:.18rem .55rem; border-radius:.35rem; }
+  .cue, .model, .news { padding:.65rem .85rem; margin:.7rem 0; border-left:3px solid #b7772c; background:#fff3df; }
+  .model { background:#eff4fb; }
+  .cue p, .model p, .news p { margin:.25rem 0; }
+  .case-data { width:100%; border-collapse:collapse; margin:.7rem 0 1rem; font-variant-numeric:tabular-nums; }
+  caption { text-align:left; font-size:.88rem; color:var(--muted); margin-bottom:.35rem; }
+  .case-data :is(th,td) { text-align:left; border-bottom:1px solid var(--line); padding:.38rem .48rem; }
+  .case-data thead { background:#e9f0fa; }
+  .case-data td { white-space:nowrap; }
+  .footer { border-top:1px solid var(--line); background:#f3f6fb; padding:.7rem clamp(1rem,3.3vw,2.45rem); display:flex; justify-content:space-between; gap:.65rem; flex-wrap:wrap; }
+  .timer-panel { border-top:1px solid var(--line); padding:.7rem clamp(1rem,3.3vw,2.45rem); }
+  #time { font-variant-numeric:tabular-nums; font-weight:750; min-width:3rem; }
+  .teacher-banner, .teacher-notes { padding:.65rem .8rem; background:var(--soft); border-radius:.5rem; }
+  .teacher-banner { margin:0 0 1rem; }
+  .teacher-notes { margin-top:1.25rem; }
+  .teacher-notes h2 { font-size:1.05rem; }
+  .teacher-notes ul { margin:.4rem 0; padding-left:1.2rem; }
+  .teacher-notes li+li { margin-top:.35rem; }
+  @media(max-width:50rem) {
+    .layout { grid-template-columns:minmax(0,1fr); }
+    nav ol { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.2rem; }
+    nav button { padding:.38rem .25rem; font-size:.81rem; line-height:1.2; text-align:center; }
+    nav button b { min-width:1rem; }
+  }
+  @media(max-width:24rem) { .case-data :is(th,td) { padding:.32rem .25rem; font-size:.85rem; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="masthead">
+    <div class="brand"><b>Investment Analyst Interviews</b><span>B2 · Lesson 4</span></div>
+    <div class="header-links">
+      <a href="./vocabulary-review.pdf" target="_blank" rel="noopener">Vocabulary PDF</a>
+      <a id="open-view" href="#teacher" target="_blank" rel="noopener">Open teacher view</a>
+    </div>
+  </div>
+</header>
+<main>
+  <p class="teacher-banner" id="teacher-banner" hidden>Open a separate lesson tab to share with the learner. Use this tab for timings and follow-up questions.</p>
+  <div class="layout">
+    <nav aria-label="Lesson stages">
+      <p class="stage-label" id="progress"></p>
+      <ol id="stage-buttons"></ol>
+    </nav>
+    <section class="card" aria-labelledby="stage-title">
+      <div class="content">
+        <p class="eyebrow" id="stage-label"></p>
+        <h1 id="stage-title" tabindex="-1"></h1>
+        <p class="lead" id="stage-context"></p>
+        <div id="stage-content"></div>
+        <aside class="teacher-notes" id="teacher-notes" hidden></aside>
+      </div>
+      <div class="footer">
+        <div class="row"><button id="back" type="button">Back</button><button class="primary" id="next" type="button">Next stage</button></div>
+        <button id="timer-toggle" type="button" aria-controls="timer-panel" aria-expanded="false">Show timer</button>
+      </div>
+      <div class="timer-panel row" id="timer-panel" hidden>
+        <button type="button" data-duration="30">30 sec</button>
+        <button type="button" data-duration="60">60 sec</button>
+        <span id="time" role="timer" aria-label="Time remaining">1:00</span>
+        <button id="timer-start" type="button">Start</button>
+        <button id="timer-reset" type="button">Reset</button>
+        <span id="timer-status" role="status"></span>
+      </div>
+    </section>
+  </div>
+</main>
+
+<template id="compare">
+  <div class="company-table"></div>
+  <h2>Which company would you look at first?</h2>
+  <ol class="prompts">
+    <li>Compare one figure that makes Northline attractive with one that favours ClearPack.</li>
+    <li>Choose which company to review first. If you need more information, say what you’d ask for.</li>
+  </ol>
+  <div class="initial-choice"></div>
+  <button type="button" data-reveal="compare-help" data-show="Show speaking template" data-hide="Hide speaking template">Show speaking template</button>
+  <div class="cue" id="compare-help" hidden><p>“I’d look at ___ first. Its ___ is ___, compared with ___ for the other company.”</p><p>“Before making a decision, I’d like to check ___.”</p></div>
+</template>
+
+<template id="recommend">
+  <p class="initial-summary"></p>
+  <div class="company-table"></div>
+  <div class="cue"><p>“I’d lean towards ___ because ___.”</p><p>“My biggest concern is ___.”</p><p>“I’d change my view if ___.”</p></div>
+  <h2>Choose one follow-up to answer</h2>
+  <div class="row">
+    <button type="button" data-follow-up="Which figure mattered most to your choice, and why?">The key figure</button>
+    <button type="button" data-follow-up="What is the main downside risk in the company you chose?">The risk</button>
+    <button type="button" data-follow-up="What would you ask the finance team to send you before moving forward?">The next check</button>
+  </div>
+  <p class="feedback" data-follow-up-output role="status"></p>
+</template>
+
+<template id="news">
+  <p class="initial-summary"></p>
+  <button type="button" data-show-news aria-controls="new-information" aria-expanded="false">Reveal new information</button>
+  <div id="new-information" hidden>
+    <div class="news">
+      <h2>ClearPack’s largest customer is leaving</h2>
+      <p>One customer accounted for 45% of ClearPack’s revenue last year. It has just told ClearPack it won’t renew its contract.</p>
+    </div>
+    <ol class="prompts">
+      <li>Would you keep your choice, switch companies, or wait?</li>
+      <li>What would you check before deciding?</li>
+    </ol>
+    <div class="revised-choice"></div>
+    <div class="cue"><p>“I’d <b>[keep / change]</b> my recommendation because ___.”</p><p>“I’d ask for ___ to check whether ___.”</p></div>
+  </div>
+</template>
+
+<template id="interview">
+  <p class="initial-summary"></p>
+  <p class="revised-summary"></p>
+  <div class="company-table"></div>
+  <p>“Which company would you review first, and how did the new information affect your choice?”</p>
+  <ol class="prompts">
+    <li>Give your decision.</li>
+    <li>Use one figure and explain one risk.</li>
+    <li>Say what you’d check next.</li>
+  </ol>
+  <button type="button" data-reveal="interviewer" data-show="Show follow-up" data-hide="Hide follow-up">Show follow-up</button>
+  <p class="cue" id="interviewer" hidden>“What evidence would make you change your mind again?”</p>
+</template>
+
+<template id="wrap">
+  <ol class="prompts">
+    <li>Which phrase was easiest to use today?</li>
+    <li>What made your second recommendation clearer?</li>
+    <li>What would you like to practise before your next interview?</li>
+  </ol>
+</template>
+
+<script>
+const stages = [
+  { label:'Vocabulary', time:'0–12 min', title:'Bring back last lesson’s words', context:'Start with the three recall cards. Then choose another exercise and say one full sentence aloud.', body:'review',
+    notes:['0–4 min. Give her a moment to recall each term before checking. Ask what the term means in her own words.',
+      '4–12 min. Pick Choose the term and one other exercise. If she’s rusty, do the first item together. Prioritise operating margin, free cash flow and downside risk because they come back in the case. The remaining exercises can be done separately.'] },
+  { label:'Compare', time:'12–24 min', title:'Two companies, one review', context:'Both companies make packaging. Your fund can review only one of them this week. Choose which business deserves a closer look.', body:'compare',
+    notes:['Give her a minute to scan the table. Ask “Which difference stands out?” before she votes.',
+      'Northline grows faster and has negative free cash flow. ClearPack has higher margin and positive free cash flow. Ask what a figure does and doesn’t show if she jumps to a conclusion. Ask her to make one initial choice.'] },
+  { label:'Recommend', time:'24–37 min', title:'Explain your first recommendation', context:'Imagine you’re briefing your manager. Take 30 seconds to plan, then speak for about a minute.', body:'recommend',
+    notes:['Let her finish. Select one follow-up that fits what she said. If she chooses Northline, ask what could explain its negative free cash flow. If she chooses ClearPack, ask what she would check about its customers.',
+      'Give one specific observation after she speaks. Save the new information for the next stage.'] },
+  { label:'New information', time:'37–49 min', title:'Would you change your mind?', context:'Open the update after your first recommendation. Take a moment to think before you answer again.', body:'news',
+    notes:['Reveal the information only after the first recommendation. Ask what share of revenue is at risk and what is still unknown.',
+      'If she keeps ClearPack, ask whether new orders can replace the lost sales. If she switches, ask what she’d check about Northline’s cash flow. If she wants to wait, ask what specific data would let her move forward.'] },
+  { label:'Interview', time:'49–56 min', title:'Give a one-minute interview answer', context:'Answer as if you were speaking to a fund manager. Give a clear first sentence and use one figure to support it.', body:'interview',
+    notes:['Ask for a 60-second answer. Reveal the follow-up once she finishes.',
+      'Name one thing that was clear, then offer one language correction and have her repeat just that sentence.'] },
+  { label:'Wrap-up', time:'56–60 min', title:'Take one phrase with you', context:'Choose one sentence you could reuse in a real interview. Say it once in your own words.', body:'wrap',
+    notes:['Compare her first and revised recommendations. Point out one concrete improvement you actually heard. Agree on a focus for the final mock interview.'] }
+];
+
+const review = [
+  { name:'Recall the words', mode:'recall', instruction:'Say the English term first. Click Check when you’re ready.', items:[
+    ['операционная рентабельность','Operating margin','ClearPack’s operating margin was 15%.'],
+    ['свободный денежный поток','Free cash flow','Northline had negative free cash flow last year.'],
+    ['риск потерь при неблагоприятном сценарии','Downside risk','A major customer could leave. That’s a downside risk.']
+  ] },
+  { name:'Choose the term', mode:'quiz', instruction:'Say your choice, then click it to check.', items:[
+    ['A company uses €2m to buy machinery it will use for ten years. What is that spending?', ['Operating cash flow','Capital expenditure','Net debt'],1,'Buying a long-term asset is capital expenditure.'],
+    ['A company owes €5m and holds €2m in cash. What is the €3m difference called?', ['Equity value','Free cash flow','Net debt'],2,'Net debt is borrowings minus cash in this example.'],
+    ['You change the discount rate and check how the DCF valuation moves. What are you doing?', ['Sensitivity analysis','Working capital','Investment thesis'],0,'Sensitivity analysis shows how changing an input affects the result.']
+  ] },
+  { name:'Complete the phrases', mode:'gaps', instruction:'Use a phrase from the box in each gap. Say the finished sentence.', words:['in bulk','get the money back','had €0.3m left'], items:[
+    ['After paying for the new equipment, we ___.','After paying for the new equipment, we had €0.3m left.'],
+    ['If we buy cardboard ___, the price per box should fall.','If we buy cardboard in bulk, the price per box should fall.'],
+    ['We hope to ___ through savings on delivery costs.','We hope to get the money back through savings on delivery costs.']
+  ] },
+  { name:'Fix the note', mode:'correct', instruction:'Replace each bold term with one from the box. Read the corrected sentences aloud.', words:['operating cash flow','enterprise value','equity value'], items:[
+    ['The asking price is €14m for all the shares. That’s the <b>net debt</b> implied by the offer.','The €14m for all the shares is the equity value.'],
+    ['The shares are worth €14m and net debt is €2m. Adding them gives <b>free cash flow</b> of €16m.','€14m plus €2m of net debt gives €16m of enterprise value in this case.'],
+    ['The business generated €1.1m in cash from running its normal operations. That’s its <b>operating margin</b>.','The cash generated by normal operations is operating cash flow.']
+  ] },
+  { name:'Choose the verb', mode:'quiz', instruction:'Choose the verb that fits the situation.', items:[
+    ['The demo is starting. ___ how the machine seals each box.', ['Look at','Watch','Dial'],1,'Watch means follow an action as it happens.'],
+    ['___ the chart on page 2 and tell me which year had the highest revenue.', ['Look at','Watch','Pick up'],0,'Look at directs your attention to an object or a detail.'],
+    ['I called the buyer twice, but she didn’t ___.', ['use it up','dial','pick up'],2,'Pick up means answer the phone in this context.']
+  ] },
+  { name:'Say it in your own words', mode:'speak', instruction:'Pick one term. Explain it to a colleague outside finance and give a simple example.', words:['operating margin','free cash flow','downside risk'], model:'“Free cash flow is the cash a business has left after running the business and paying for things like new equipment. If it brings in €3m from operations and spends €1m on equipment, that leaves €2m.”' }
+];
+
+const byId = id => document.getElementById(id);
+const teacher = location.hash === '#teacher';
+const options = ['Northline','ClearPack','I need more information'];
+let stage = 0;
+let drill = 0;
+let firstChoice = '';
+let secondChoice = '';
+let newsVisible = false;
+
+if (teacher) {
+  byId('teacher-banner').hidden = false;
+  byId('teacher-notes').hidden = false;
+  byId('open-view').href = '#lesson';
+  byId('open-view').textContent = 'Open lesson view';
+}
+
+function make(tag, text, className) {
+  const element = document.createElement(tag);
+  if (text) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+
+function control(text, click) {
+  const button = make('button', text);
+  button.type = 'button';
+  button.addEventListener('click', click);
+  return button;
+}
+
+const stageButtons = stages.map((item, index) => {
+  const li = make('li');
+  const button = control('', () => goToStage(index));
+  button.append(make('b', String(index + 1)), document.createTextNode(item.label));
+  li.append(button);
+  byId('stage-buttons').append(li);
+  return button;
+});
+
+function wordBank(words) {
+  const row = make('div','','row word-bank');
+  row.setAttribute('aria-label','Terms to choose from');
+  for (const word of words) row.append(make('span',word));
+  return row;
+}
+
+function addReveal(parent, showLabel, hideLabel, box) {
+  box.hidden = true;
+  const button = control(showLabel, () => {
+    box.hidden = !box.hidden;
+    button.textContent = box.hidden ? showLabel : hideLabel;
+    button.setAttribute('aria-expanded', String(!box.hidden));
+  });
+  button.setAttribute('aria-expanded','false');
+  parent.append(button,box);
+}
+
+function showReview(area) {
+  const nav = make('div','','row');
+  nav.setAttribute('role','group');
+  nav.setAttribute('aria-label','Vocabulary exercises');
+  const panel = make('div','','exercise');
+  const buttons = review.map((item, i) => {
+    const button = control(item.name, () => {drill=i; paint();});
+    nav.append(button);
+    return button;
+  });
+  area.append(nav,panel);
+
+  function paint() {
+    const item = review[drill];
+    buttons.forEach((button,i) => button.setAttribute('aria-pressed',String(i===drill)));
+    panel.replaceChildren(make('h2',item.name),make('p',item.instruction));
+    if(item.words) panel.append(wordBank(item.words));
+    if(item.mode==='recall') {
+      for(const [prompt,answer,example] of item.items) {
+        const row=make('div','','question');
+        const term=make('p',prompt);
+        term.lang='ru';
+        row.append(term);
+        const box=make('div','','model');
+        box.append(make('b',answer),make('p',example));
+        addReveal(row,'Check','Hide',box);
+        panel.append(row);
+      }
+    } else if(item.mode==='quiz') {
+      for(const [prompt,choices,correct,explanation] of item.items) {
+        const row=make('div','','question');
+        const controls=make('div','','row');
+        const feedback=make('p','','feedback');
+        feedback.setAttribute('role','status');
+        const answers=choices.map((choice,j)=>control(choice,()=>{
+          answers.forEach((answer,i)=>answer.setAttribute('aria-pressed',String(i===j)));
+          feedback.textContent=(j===correct?'That’s right. ':'Try another option. ')+explanation;
+        }));
+        answers.forEach(answer=>answer.setAttribute('aria-pressed','false'));
+        controls.append(...answers);
+        row.append(make('p',prompt),controls,feedback);
+        panel.append(row);
+      }
+    } else if(item.mode==='speak') {
+      addReveal(panel,'Show an example','Hide example',make('p',item.model,'model'));
+    } else {
+      const prompts=make('ol','','prompts');
+      const key=make('ol','','prompts model');
+      for(const [prompt,answer] of item.items) {
+        const li=make('li');
+        li.innerHTML=prompt;
+        prompts.append(li);
+        key.append(make('li',answer));
+      }
+      panel.append(prompts);
+      addReveal(panel,'Check the answers','Hide answers',key);
+    }
+  }
+  paint();
+}
+
+function companyTable() {
+  const table=make('table','','case-data');
+  table.innerHTML='<caption>Last year’s results · fictional figures</caption><thead><tr><th scope="col">Measure</th><th scope="col">Northline</th><th scope="col">ClearPack</th></tr></thead><tbody><tr><th scope="row">Revenue</th><td>€12m</td><td>€12m</td></tr><tr><th scope="row">Revenue growth</th><td>24%</td><td>8%</td></tr><tr><th scope="row">Operating margin</th><td>9%</td><td>15%</td></tr><tr><th scope="row">Free cash flow</th><td>−€0.4m</td><td>€1.2m</td></tr></tbody>';
+  return table;
+}
+
+function drawChoices(area, revised) {
+  const row=make('div','','row');
+  row.setAttribute('role','group');
+  row.setAttribute('aria-label',revised?'Revised recommendation':'First recommendation');
+  const result=make('p','','feedback');
+  result.setAttribute('role','status');
+  const items=options.map(option=>control(option,()=>{
+    if(revised) secondChoice=option;
+    else firstChoice=option;
+    sync();
+  }));
+  function sync() {
+    const selected=revised?secondChoice:firstChoice;
+    items.forEach((item,i)=>item.setAttribute('aria-pressed',String(options[i]===selected)));
+    result.textContent=selected?'Selected · '+selected:'';
+  }
+  row.append(...items);
+  area.append(row,result);
+  sync();
+}
+
+function drawStage() {
+  const item=stages[stage];
+  byId('progress').textContent='Stage '+(stage+1)+' of '+stages.length;
+  stageButtons.forEach((button,i)=>{
+    if(i===stage) button.setAttribute('aria-current','step');
+    else button.removeAttribute('aria-current');
+  });
+  byId('stage-label').textContent=item.label;
+  byId('stage-title').textContent=item.title;
+  byId('stage-context').textContent=item.context;
+  byId('back').disabled=stage===0;
+  byId('next').hidden=stage===stages.length-1;
+  const area=byId('stage-content');
+  area.replaceChildren();
+  if(item.body==='review') showReview(area);
+  else area.append(byId(item.body).content.cloneNode(true));
+  for(const slot of area.querySelectorAll('.company-table')) slot.append(companyTable());
+
+  const initial=area.querySelector('.initial-choice');
+  if(initial) drawChoices(initial,false);
+  const revised=area.querySelector('.revised-choice');
+  if(revised) drawChoices(revised,true);
+  for(const summary of area.querySelectorAll('.initial-summary')) {
+    summary.hidden=!firstChoice;
+    summary.textContent='First choice · '+firstChoice;
+  }
+  for(const summary of area.querySelectorAll('.revised-summary')) {
+    summary.hidden=!secondChoice;
+    summary.textContent='After the update · '+secondChoice;
+  }
+
+  for(const button of area.querySelectorAll('[data-reveal]')) {
+    button.setAttribute('aria-controls',button.dataset.reveal);
+    button.setAttribute('aria-expanded','false');
+    button.onclick=()=>{
+      const content=byId(button.dataset.reveal);
+      content.hidden=!content.hidden;
+      button.textContent=content.hidden?button.dataset.show:button.dataset.hide;
+      button.setAttribute('aria-expanded',String(!content.hidden));
+    };
+  }
+  for(const button of area.querySelectorAll('[data-follow-up]')) {
+    button.onclick=()=>{
+      for(const other of area.querySelectorAll('[data-follow-up]')) other.setAttribute('aria-pressed',String(other===button));
+      area.querySelector('[data-follow-up-output]').textContent=button.dataset.followUp;
+    };
+  }
+  const newsButton=area.querySelector('[data-show-news]');
+  if(newsButton) {
+    function paintNews(){
+      byId('new-information').hidden=!newsVisible;
+      newsButton.hidden=newsVisible;
+    }
+    newsButton.onclick=()=>{newsVisible=true; paintNews(); byId('new-information').setAttribute('tabindex','-1'); byId('new-information').focus();};
+    paintNews();
+  }
+  if(teacher) {
+    const list=make('ul');
+    item.notes.forEach(note=>list.append(make('li',note)));
+    byId('teacher-notes').replaceChildren(make('h2','Teacher notes · '+item.time),list);
+  }
+}
+
+function goToStage(i) {
+  if(i<0||i>=stages.length||i===stage) return;
+  stage=i;
+  stopTimer();
+  drawStage();
+  byId('stage-title').focus();
+}
+
+byId('back').onclick=()=>goToStage(stage-1);
+byId('next').onclick=()=>goToStage(stage+1);
+
+let duration=60;
+let remaining=60;
+let deadline=0;
+let timer=null;
+function paintTimer() {
+  byId('time').textContent=Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0');
+}
+function stopTimer() {
+  clearInterval(timer);
+  timer=null;
+  byId('timer-start').textContent='Start';
+}
+function resetTimer() {
+  stopTimer();
+  remaining=duration;
+  byId('timer-status').textContent='';
+  paintTimer();
+}
+for(const button of document.querySelectorAll('[data-duration]')) {
+  button.setAttribute('aria-pressed',String(Number(button.dataset.duration)===duration));
+  button.onclick=()=>{
+    duration=Number(button.dataset.duration);
+    for(const option of document.querySelectorAll('[data-duration]')) option.setAttribute('aria-pressed',String(option===button));
+    resetTimer();
+  };
+}
+byId('timer-toggle').onclick=()=>{
+  const panel=byId('timer-panel');
+  panel.hidden=!panel.hidden;
+  byId('timer-toggle').textContent=panel.hidden?'Show timer':'Hide timer';
+  byId('timer-toggle').setAttribute('aria-expanded',String(!panel.hidden));
+  if(panel.hidden) resetTimer();
+};
+byId('timer-start').onclick=()=>{
+  if(timer!==null){stopTimer();return;}
+  if(remaining===0) resetTimer();
+  deadline=Date.now()+remaining*1000;
+  byId('timer-start').textContent='Pause';
+  timer=setInterval(()=>{
+    remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+    paintTimer();
+    if(remaining===0){stopTimer(); byId('timer-status').textContent='Time is up.';}
+  },150);
+};
+byId('timer-reset').onclick=resetTimer;
+drawStage();
+</script>
+</body>
+</html>
